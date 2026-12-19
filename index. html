@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nanat ♡</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:linear-gradient(145deg,#ffe8ef,#fff7f8,#f8dce8);
+ font-family:'Trebuchet MS',sans-serif;
+ color:#986176;
+ overflow:hidden;
+}
+
+.card{
+ width:88%;
+ max-width:390px;
+ min-height:470px;
+ padding:30px 23px;
+ text-align:center;
+ background:#ffffffdf;
+ border:2px solid white;
+ border-radius:28px;
+ box-shadow:0 12px 35px #c77e9a35;
+}
+
+.decor{font-size:24px;margin-bottom:15px}
+
+h1{
+ color:#c47794;
+ font-size:25px;
+}
+
+p{
+ font-size:14px;
+ line-height:1.9;
+}
+
+.small{
+ font-size:12px;
+ color:#bd91a1;
+}
+
+.emoji{
+ font-size:70px;
+ margin:20px;
+ animation:float 2s infinite;
+}
+
+button{
+ border:none;
+ background:#e5a0b7;
+ color:white;
+ padding:13px 24px;
+ border-radius:30px;
+ font-weight:bold;
+ margin-top:20px;
+ cursor:pointer;
+}
+
+.hidden{display:none}
+
+.message{
+ min-height:175px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ line-height:2;
+ font-size:14px;
+}
+
+.progress{
+ font-size:11px;
+ color:#c18ba0;
+}
+
+.flower{
+ font-size:80px;
+ margin:15px;
+ animation:bloom 1.5s ease;
+}
+
+.footer{
+ margin-top:25px;
+ font-size:12px;
+ color:#c18ba0;
+}
+
+.heart{
+ position:fixed;
+ top:-20px;
+ animation:fall 5s linear forwards;
+ pointer-events:none;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-9px)}
+}
+
+@keyframes bloom{
+ from{transform:scale(0)}
+ to{transform:scale(1)}
+}
+
+@keyframes fall{
+ to{
+  transform:translateY(110vh) rotate(360deg);
+  opacity:0;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<section id="opening">
+ <div class="decor">୨୧ ♡ ୨୧</div>
+ <div class="emoji">💌</div>
+ <h1>Halooo Nanat!</h1>
+ <p>
+  ada sesuatu nih buat kamu<br>
+  tapi jangan ketawa dulu yaa hehe
+ </p>
+ <p class="small">
+  aku punya sedikit pesan buat seseorang ♡
+ </p>
+ <button onclick="start()">Buka pesannya ♡</button>
+</section>
+
+<section id="content" class="hidden">
+ <div class="decor">🌷 𓂃 ࣪˖</div>
+ <h1>A little message</h1>
+
+ <div class="message" id="message"></div>
+
+ <div class="progress" id="progress"></div>
+
+ <button id="next" onclick="nextMessage()">
+  Lanjut yaa ♡
+ </button>
+</section>
+
+<section id="ending" class="hidden">
+ <div class="decor">୨୧ ˚₊</div>
+ <h1>For you, Nanat ♡</h1>
+
+ <div class="flower">🌷</div>
+
+ <p>
+  satu bunga kecil buat kamu<br>
+  sebagai tanda maaf dan terima kasih<br>
+  karena udah selalu ada ♡
+ </p>
+
+ <p>
+  semoga kita bisa terus belajar<br>
+  buat saling memahami satu sama lain
+ </p>
+
+ <h1 style="font-size:20px">
+  I appreciate you, always ♡
+ </h1>
+
+ <div class="footer">
+  made with love, Nawa ♡
+ </div>
+</section>
+
+</div>
+
+<script>
+
+const messages = [
+
+"Maaf yaaa, aku kadang suka moodyan terus kamu malah ikut kena, padahal hari-hari kamu juga lagi capek. Aku sadar itu dan aku nggak mau terus-terusan begitu.",
+
+"Aku bakal berusaha buat memperbaiki mood aku, belajar lebih tenang dan nggak ngelampiasin perasaan aku ke kamu. Pelan-pelan yaa, aku juga masih belajar hehe.",
+
+"Terus kamu kalau ada kenapa-kenapa cerita yaa. Jangan selalu ngerasa harus baik-baik aja di depan aku. Kamu juga boleh capek, boleh cerita, boleh ngeluh.",
+
+"Kalau kamu marah, kesel, cemburu atau ada sesuatu yang bikin kamu nggak nyaman sama aku, bilang yaaa. Jangan dipendem sendirian, kita obrolin sama-sama okeii bayikuuu?",
+
+"Aku juga nggak mau cuma kamu yang selalu berusaha memahami aku. Aku mau belajar memahami kamu juga. Makasih yaa udah sabar sama aku, dan maaf kalau kadang aku masih suka bikin kamu bingung."
+
+];
+
+let index=0;
+
+function start(){
+ document.getElementById("opening").classList.add("hidden");
+ document.getElementById("content").classList.remove("hidden");
+ showMessage();
+ makeHearts();
+}
+
+function showMessage(){
+
+ document.getElementById("message").innerText=
+ messages[index];
+
+ document.getElementById("progress").innerText=
+ (index+1)+" / "+messages.length;
+
+ document.getElementById("next").innerText=
+ index===messages.length-1
+ ? "Terakhir nih ♡"
+ : "Lanjut yaa ♡";
+
+}
+
+function nextMessage(){
+
+ index++;
+
+ if(index<messages.length){
+  showMessage();
+ }else{
+  document.getElementById("content").classList.add("hidden");
+  document.getElementById("ending").classList.remove("hidden");
+  makeHearts();
+ }
+
+}
+
+function makeHearts(){
+
+ const symbols=["♡","♥","✿","୨୧"];
+
+ for(let i=0;i<12;i++){
+
+  const item=document.createElement("span");
+
+  item.className="heart";
+
+  item.innerText=
+  symbols[Math.floor(Math.random()*symbols.length)];
+
+  item.style.left=Math.random()*100+"vw";
+
+  item.style.animationDuration=
+  (4+Math.random()*4)+"s";
+
+  item.style.fontSize=
+  (13+Math.random()*13)+"px";
+
+  item.style.color="#d88da8";
+
+  document.body.appendChild(item);
+
+  setTimeout(()=>item.remove(),9000);
+
+ }
+
+}
+
+</script>
+
+</body>
+</html>
